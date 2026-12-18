@@ -441,7 +441,8 @@ class Purchaser:
             if state.missing_receipts and state.has_account and not state.login_blocked:
                 await self._recover_only(account_id)
             await self._finish_uploads(account_id)
-            await self._report(reason, force=manual, stamp=True)
+            if manual:
+                await self._report(reason, force=True)
             return
 
         state.last_check_at = now_text()
