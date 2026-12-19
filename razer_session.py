@@ -38,9 +38,9 @@ PRODUCTS_BY_CODE: dict[str, str] = {
     "13k": "Yalla Ludo - USD 25 Diamonds",
     "27k": "Yalla Ludo - USD 50 Diamonds",
     "56k": "Yalla Ludo - USD 100 Diamonds",
-    "gold_2": "Yalla Ludo - USD 2 Gold",
-    "gold_5": "Yalla Ludo - USD 5 Gold",
-    "gold_10": "Yalla Ludo - USD 10 Gold",
+    "68k": "Yalla Ludo - USD 2 Gold",
+    "224k": "Yalla Ludo - USD 5 Gold",
+    "1.4m": "Yalla Ludo - USD 10 Gold",
 }
 
 # Page-text patterns. The 2-step ones are confirmed from a live snapshot; the
