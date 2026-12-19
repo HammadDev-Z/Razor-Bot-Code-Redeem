@@ -847,10 +847,10 @@ class RazerSessionManager:
         )
 
     async def _click_product(self, page: Page, product_name: str) -> None:
-        amount = re.search(r"USD\s+(\d+)", product_name)
-        assert amount is not None
+        match = re.search(r"USD\s+(\d+)\s+(\w+)", product_name)
+        assert match is not None
         exact_product = re.compile(
-            rf"^\s*Yalla\s+Ludo\s*-\s*USD\s+{amount.group(1)}\s+Diamonds\s*$",
+            rf"^\s*Yalla\s+Ludo\s*-\s*USD\s+{match.group(1)}\s+{re.escape(match.group(2))}\s*$",
             re.IGNORECASE,
         )
         matches = page.get_by_text(exact_product)
