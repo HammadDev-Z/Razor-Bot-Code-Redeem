@@ -824,7 +824,7 @@ class RazerSessionManager:
         """
         loop = asyncio.get_running_loop()
         selected: list[str] = []
-        for _ in range(4):
+        for _ in range(10):
             await self._click_product(page, product_name)
             clicked_at = loop.time()
             stable_since: float | None = None
@@ -837,7 +837,7 @@ class RazerSessionManager:
                         return
                 else:
                     stable_since = None
-                    if now - clicked_at >= 1.0:
+                    if now - clicked_at >= 1.5:
                         break  # Not taken, or Razer switched it back: click again.
                 await asyncio.sleep(0.2)
         await self._snapshot(page, "wrong-product")
