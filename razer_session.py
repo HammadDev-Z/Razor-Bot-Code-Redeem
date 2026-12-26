@@ -874,7 +874,10 @@ class RazerSessionManager:
         if await clickable.count():
             target = clickable
         try:
-            await target.click(force=True, no_wait_after=True)
+            # A coordinate click (even force=True) can land on a sticky/fixed
+            # element that visually overlaps this tile instead of the tile
+            # itself. A native element.click() always reaches this exact node.
+            await target.evaluate("el => el.click()")
         except (PlaywrightTimeoutError, PlaywrightError) as exc:
             raise RazerLoginError(f"{product_name} could not be selected.") from exc
 
